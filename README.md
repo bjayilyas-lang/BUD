@@ -31,3 +31,17 @@ Les données initiales sont fictives. Les changements sont enregistrés dans le 
 ## Application web installable (PWA)
 
 BUD peut être ajouté à l’écran d’accueil depuis Safari sur iPhone ou Chrome sur Android. Le manifeste, les icônes et le service worker permettent un lancement en mode autonome. Seuls les fichiers publics de l’interface sont mis en cache et les mises à jour sont récupérées en priorité sur le réseau. Les données de démonstration restent locales et ne sont pas synchronisées entre appareils.
+
+## Statistiques financières (v0.3)
+
+- Calculs à partir des mêmes transactions et pochettes que la vue d'ensemble : montants en centimes, revenus, dépenses, solde net et solde cumulé.
+- Graphiques interactifs sur 3, 6 ou 12 mois. Un clic sur un mois met à jour les indicateurs synchronisés ; une catégorie ouvre les transactions correspondantes.
+- Variation comparée au mois précédent lorsque les données et le dénominateur sont disponibles. Le taux d'épargne net correspond à `(revenus - dépenses) / revenus`, pas à un rendement d'investissement. Le mois en cours est explicitement partiel.
+- Une démonstration intacte reçoit cinq mois d'historique fictif, sans changement du solde courant ni des montants déjà mis de côté pour le mois courant. Les données personnalisées ne sont pas remplacées.
+- Les animations respectent les préférences système de réduction des mouvements. Synchronisation locale entre les onglets du navigateur ; aucune synchronisation bancaire ni inter-appareils.
+
+Tests des calculs et de la migration de démonstration :
+
+```sh
+node --test tests/statistics.test.cjs
+```
