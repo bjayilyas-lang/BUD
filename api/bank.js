@@ -102,7 +102,7 @@ async function snapshot(c,links,fetcher=fetch){
 }
 async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store, max-age=0');res.setHeader('Pragma','no-cache');res.setHeader('Vary','Cookie');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');
- const c=configuration(),url=new URL(req.url,ORIGIN),action=url.searchParams.get('action')||'status',jar=cookies(req),authorized=c.ready&&valid(jar[SESSION],c,'session');
+ const c=configuration(),url=new URL(req.url,ORIGIN),action=url.searchParams.get('action')||(url.searchParams.has('state')&&(url.searchParams.has('code')||url.searchParams.has('error'))?'callback':'status'),jar=cookies(req),authorized=c.ready&&valid(jar[SESSION],c,'session');
  if(req.method==='GET'&&action==='status')return send(res,200,{configured:c.ready,authenticated:authorized,mode:c.ready?c.mode:null});
  if(!c.ready)return send(res,503,{error:'Connexion bancaire non configurée.'});
  if(action==='callback'&&req.method==='GET'){
@@ -138,7 +138,7 @@ async function handler(req,res){
    const options=await banks(c),bank=options.find(x=>x.name===body?.name&&x.country===body?.country);
    if(!bank)return send(res,400,{error:'Choisis une banque disponible.'});
    const state=signed(c.secret,'flow',STATE_TTL);
-   const data=await provider(c,'/auth',fetch,'POST',{access:{valid_until:new Date(Date.now()+Math.min(90*86400,bank.validity)*1000-60000).toISOString()},aspsp:{name:bank.name,country:bank.country},state,redirect_url:ORIGIN+'/api/bank?action=callback',psu_type:'personal',language:'fr'});
+   const data=await provider(c,'/auth',fetch,'POST',{access:{valid_until:new Date(Date.now()+Math.min(90*86400,bank.validity)*1000-60000).toISOString()},aspsp:{name:bank.name,country:bank.country},state,redirect_url:ORIGIN+'/api/bank',psu_type:'personal',language:'fr'});
    const u=new URL(data.url);if(u.origin!=='https://auth.enablebanking.com')throw Error('provider_url');
    res.setHeader('Set-Cookie',cookie(FLOW,state,STATE_TTL));return send(res,200,{url:u.href});
   }
