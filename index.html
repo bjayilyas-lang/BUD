@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#edf3ef">
+  <meta name="theme-color" content="#101317">
   <meta name="description" content="BUD — un espace simple pour suivre son budget.">
   <title>BUD — Mon budget</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,9 +11,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BUD">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="statistics.css">
+  <link rel="stylesheet" href="premium.css">
   <script src="statistics.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -33,17 +34,18 @@
         <button data-page="settings" class="nav-link"><span data-icon="settings"></span>Paramètres</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="demo-box"><span class="demo-icon" data-icon="shield"></span><strong>Mode démonstration</strong><p>Aucun compte bancaire connecté. Tes données restent sur cet appareil.</p><button class="text-btn" data-page="settings">En savoir plus <span data-icon="arrow-right"></span></button></div>
-        <div class="sidebar-footer"><div class="mini-logo">b.</div><span>BUD <small>Version 0.3</small></span><span class="status-dot" title="Mode local"></span></div>
+        <div class="demo-box"><span class="demo-icon" data-icon="shield"></span><strong>Mode local</strong><p>Aucun compte bancaire connecté. Tes données restent sur cet appareil.</p><button class="text-btn" data-page="settings">En savoir plus <span data-icon="arrow-right"></span></button></div>
+        <div class="sidebar-footer"><div class="mini-logo">b.</div><span>BUD <small>Version 0.4</small></span><span class="status-dot" title="Mode local"></span></div>
       </div>
     </aside>
     <div class="main-shell">
       <header class="topbar"><div class="topbar-left"><button class="icon-btn menu-btn" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span data-icon="menu"></span></button><span class="breadcrumb">Mon espace <span>/</span> <strong id="breadcrumb">Vue d’ensemble</strong></span></div><div class="topbar-right"><span class="local-label"><i></i> Espace local</span><button class="icon-btn" id="hide-balance" aria-label="Masquer les montants" title="Masquer les montants"><span data-icon="eye"></span></button><div class="profile" title="Espace personnel">B</div></div></header>
       <main id="main" tabindex="-1"></main>
-      <footer class="main-footer"><span>BUD · Espace personnel</span><span>Prototype • données de démonstration</span></footer>
+      <footer class="main-footer"><span>BUD · Espace personnel</span><span>Suivi manuel • sans connexion bancaire</span></footer>
     </div>
   </div>
   <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" id="close-modal" aria-label="Fermer"><span data-icon="x"></span></button></div><div id="modal-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+

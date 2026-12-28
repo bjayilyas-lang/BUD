@@ -45,3 +45,12 @@ Tests des calculs et de la migration de démonstration :
 ```sh
 node --test tests/statistics.test.cjs
 ```
+
+
+## Version 0.4 — BUD Night
+
+- Interface sombre premium en verre, cartes bancaires à proportions réalistes, six finitions.
+- Catalogue de 13 nouvelles pochettes sans objectif imposé, ajoutées une seule fois sans écraser les allocations existantes. Recherche et filtres.
+- Curseur précis, saisie au centime, raccourcis et aperçu du solde après versement/retrait. Les allocations sont virtuelles, enregistrées localement par mois.
+- Cartes modifiables : alias, banque, réseau, type, couleur et quatre derniers chiffres facultatifs uniquement. Les transactions existantes sont éditables et associables à une carte. Aucun numéro complet, cryptogramme, connexion bancaire ou paiement.
+- Les objectifs atteints sont calculés par pochette (les allocations sans objectif ne gonflent pas l’avancement des autres).
