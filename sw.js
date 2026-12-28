@@ -1,7 +1,7 @@
 'use strict';
 // Only static, public application files; no financial or account data is cached.
-const CACHE = 'bud-shell-v5';
-const SHELL = ['/','/index.html','/style.css','/statistics.css','/premium.css','/quick.css','/quick.js','/statistics.js','/app.js','/favicon.svg','/manifest.webmanifest','/icons/icon-180.png','/icons/icon-192.png','/icons/icon-512.png'];
+const CACHE = 'bud-shell-v6';
+const SHELL = ['/','/index.html','/style.css','/statistics.css','/premium.css','/quick.css','/quick.js','/pilot.css','/pilot.js','/pilot-ui.js','/statistics.js','/app.js','/favicon.svg','/manifest.webmanifest','/icons/icon-180.png','/icons/icon-192.png','/icons/icon-512.png'];
 const PATHS = new Set(SHELL);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -26,3 +26,4 @@ self.addEventListener('fetch', event => {
   })());
 });
 
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true}),client=windows.find(c=>new URL(c.url).origin===self.location.origin);if(client){await client.navigate('/#pilot');return client.focus()}return self.clients.openWindow('/#pilot')})())});

@@ -61,3 +61,12 @@ node --test tests/statistics.test.cjs
 - Favoris locaux réutilisables et supprimables; ils préremplissent une transaction sans l’enregistrer automatiquement.
 - Sélecteur de mois par année et grille de mois, menus personnalisés pilotables au clavier.
 - Montants positifs en vert, négatifs et dépenses en rouge, animation douce sur ajout et respect de la préférence de réduction des animations.
+
+## Version 0.6 — Pilotage
+
+- BUD Insights : prévision locale de fin de mois, scénario de variation, comparaison sur deux semaines, catégorie principale, alertes. Pas de modèle IA distant : calculs indicatifs selon les données saisies.
+- Abonnements : échéances hebdomadaires, mensuelles ou annuelles, calendrier, charges annuelles, confirmation manuelle et association aux transactions. Aucun débit bancaire.
+- Objectifs de projet : suivi déclaratif indépendant des pochettes, contribution mensuelle et estimation de date.
+- Alertes locales et notifications génériques optionnelles (lorsque BUD est ouvert, sous réserve de support/permission).
+- Scanner : OCR Tesseract.js 5.1.1 en mémoire dans le navigateur, chargé à la demande via CDN; le texte reconnu peut être corrigé avant de préremplir une opération. Pas d'envoi de l'image à un serveur OCR. La première reconnaissance nécessite la connexion.
+- Relevés CSV : correspondance de colonnes, validation de lignes, suggestion de catégorie et aperçu des doublons avant confirmation. Connexion Open Banking automatique non configurée.
