@@ -21,12 +21,15 @@
   <link rel="stylesheet" href="pilot.css">
   <script src="pilot.js" defer></script>
   <script src="pilot-ui.js" defer></script>
+  <link rel="stylesheet" href="mobile.css">
+  <script src="mobile.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#overview" aria-label="BUD, accueil"><span class="brand-icon"><i></i><i></i><i></i></span><span>bud<span class="brand-dot">.</span></span></a>
+      <button class="icon-btn mobile-close-menu" id="mobile-close-menu" aria-label="Fermer le menu"><span data-icon="x"></span></button>
       <div class="workspace"><span class="avatar">B</span><div><strong>Mon espace</strong><small>Personnel</small></div><span class="workspace-arrow" data-icon="chevrons"></span></div>
       <nav class="navigation" aria-label="Navigation principale">
         <p>GESTION</p>
@@ -45,7 +48,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="demo-box"><span class="demo-icon" data-icon="shield"></span><strong>Mode local</strong><p>Aucun compte bancaire connecté. Tes données restent sur cet appareil.</p><button class="text-btn" data-page="settings">En savoir plus <span data-icon="arrow-right"></span></button></div>
-        <div class="sidebar-footer"><div class="mini-logo">b.</div><span>BUD <small>Version 0.6</small></span><span class="status-dot" title="Mode local"></span></div>
+        <div class="sidebar-footer"><div class="mini-logo">b.</div><span>BUD <small>Version 0.7</small></span><span class="status-dot" title="Mode local"></span></div>
       </div>
     </aside>
     <div class="main-shell">
@@ -54,6 +57,13 @@
       <footer class="main-footer"><span>BUD · Espace personnel</span><span>Suivi manuel • sans connexion bancaire</span></footer>
     </div>
   </div>
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <button data-page="overview"><span data-icon="home"></span><span>Accueil</span></button>
+    <button data-page="transactions"><span data-icon="arrows"></span><span>Transactions</span></button>
+    <button id="mobile-add" type="button" aria-label="Saisir une transaction"><span class="mobile-add-icon" data-icon="plus"></span><span>Ajouter</span></button>
+    <button data-page="budgets"><span data-icon="pie"></span><span>Pochettes</span></button>
+    <button id="mobile-more" type="button" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span><span>Plus</span></button>
+  </nav>
   <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" id="close-modal" aria-label="Fermer"><span data-icon="x"></span></button></div><div id="modal-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

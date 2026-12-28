@@ -70,3 +70,12 @@ node --test tests/statistics.test.cjs
 - Alertes locales et notifications génériques optionnelles (lorsque BUD est ouvert, sous réserve de support/permission).
 - Scanner : OCR Tesseract.js 5.1.1 en mémoire dans le navigateur, chargé à la demande via CDN; le texte reconnu peut être corrigé avant de préremplir une opération. Pas d'envoi de l'image à un serveur OCR. La première reconnaissance nécessite la connexion.
 - Relevés CSV : correspondance de colonnes, validation de lignes, suggestion de catégorie et aperçu des doublons avant confirmation. Connexion Open Banking automatique non configurée.
+
+## Version 0.7 — Mobile
+
+- Navigation fixe avec accès direct à l’accueil, aux transactions, aux pochettes, à la saisie express et au menu complet.
+- Cartes en grand format sur mobile, sélection par balayage horizontal ou boutons précédent/suivant ; jeu de cartes préservé sur ordinateur.
+- Saisie express repliable, clavier et cibles tactiles agrandis, formulaires en panneau inférieur et menus adaptés à l’espace disponible.
+- Zones sûres iOS/Android, visibilité du clavier mobile, préférence de réduction des animations, et cache PWA v7.
+- Aucun changement au stockage ni aux calculs financiers. Installation sur écran d’accueil depuis les paramètres de BUD.
+- Tests : `node --test tests/*.test.cjs`. Pour le parcours navigateur, lancer un serveur local (`python -m http.server 8765`) puis `node tests/mobile-smoke.cjs` avec Playwright/Chromium installés (variable `CHROMIUM_PATH` si nécessaire).
