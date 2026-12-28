@@ -1,26 +1,20 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUD — aperçu de test mobile</title>
-<style>body{margin:0;padding:16px;background:#10151b;color:#dedfe0;font:14px system-ui}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}button,select{background:#242f37;border:1px solid #53616b;border-radius:8px;color:inherit;padding:9px;font:inherit}iframe{display:block;width:390px;height:780px;border:1px solid #52616b;border-radius:19px;background:#11161b;margin:14px auto;max-width:100%}#results{white-space:pre-wrap;max-width:760px;margin:auto;font:12px ui-monospace,monospace}h1{font-size:18px;margin:0}</style></head>
-<body><header><h1>Aperçu mobile · BUD</h1><label>Largeur <select id="width"><option>320</option><option>375</option><option selected>390</option><option>430</option><option>768</option></select></label><label>Écran <select id="route"></select></label><button id="run">Tester toutes les largeurs</button></header>
-<p id="results" role="status">Aperçu de développement, sans écriture de transactions.</p>
-<iframe id="preview" title="Aperçu BUD" src="../#overview"></iframe>
+<style>body{margin:0;padding:24px;background:#10151b;color:#dedfe0;font:14px system-ui}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}button,select{background:#242f37;border:1px solid #53616b;border-radius:8px;color:inherit;padding:12px;font:inherit}#results{white-space:pre-wrap;max-width:760px;font:13px ui-monospace,monospace}h1{font-size:22px;margin:0}</style></head>
+<body><h1>Aperçu de développement · BUD Mobile</h1><p>Ouvre BUD dans une fenêtre étroite. Ce test n’enregistre aucune transaction. Ton navigateur peut ignorer les dimensions demandées.</p>
+<header><label>Largeur <select id="width"><option>320</option><option>375</option><option selected>390</option><option>430</option><option>768</option></select></label><button id="open">Ouvrir la fenêtre mobile</button><button id="run" disabled>Tester les 10 vues</button></header>
+<p id="results" role="status">Prêt.</p>
 <script>
-const routes=['overview','transactions','cards','budgets','stats','pilot','subscriptions','projects','imports','settings'], widths=[320,375,390,430,768];
-const frame=document.getElementById('preview'),width=document.getElementById('width'),route=document.getElementById('route'),results=document.getElementById('results'),run=document.getElementById('run');
-for(const r of routes)route.add(new Option(r,r));
-function resize(){frame.style.width=width.value+'px'}
-width.onchange=resize;route.onchange=()=>frame.contentWindow.location.hash=route.value;
-run.onclick=async()=>{run.disabled=true;width.disabled=true;route.disabled=true;let failures=[],checks=0;
+const routes=['overview','transactions','cards','budgets','stats','pilot','subscriptions','projects','imports','settings'];
+const width=document.getElementById('width'),results=document.getElementById('results'),run=document.getElementById('run');let preview;
+document.getElementById('open').onclick=()=>{preview=window.open('../#overview','bud-mobile-test','popup,width='+width.value+',height=800');run.disabled=!preview;results.textContent=preview?'Fenêtre ouverte.':'Fenêtre bloquée par le navigateur.'};
+run.onclick=async()=>{if(!preview||preview.closed)return;run.disabled=true;let failures=[],checks=0;
 try{
- for(const w of widths){width.value=w;resize();
-  for(const r of routes){route.value=r;const win=frame.contentWindow;win.location.hash=r;
-   await new Promise(resolve=>setTimeout(resolve,80));
-   const doc=frame.contentDocument,actual=win.innerWidth,scroll=doc.documentElement.scrollWidth;
-   checks++;if(!doc.querySelector('main h1')||doc.body.dataset.page!==r||scroll>actual+1)failures.push(w+' px / '+r+' : '+scroll+' / '+actual+' px, page '+doc.body.dataset.page);
-  }
-  results.textContent=checks+' / '+(widths.length*routes.length)+' écrans vérifiés…';
+ for(const r of routes){preview.location.hash=r;await new Promise(resolve=>setTimeout(resolve,150));
+  const doc=preview.document,actual=preview.innerWidth,scroll=doc.documentElement.scrollWidth;
+  checks++;if(!doc.querySelector('main h1')||doc.body.dataset.page!==r||scroll>actual+1)failures.push(r+' : '+scroll+' / '+actual+' px, page '+doc.body.dataset.page);
  }
- results.textContent=checks+' vérifications · '+(failures.length?failures.length+' anomalies\n'+failures.join('\n'):'aucun débordement horizontal détecté.');
-} catch(e){results.textContent='Échec : '+e.message} finally{run.disabled=false;width.disabled=false;route.disabled=false;width.value='390';resize();route.value='overview';frame.contentWindow.location.hash='overview'}
+ results.textContent=checks+' vérifications à '+preview.innerWidth+' px · '+(failures.length?failures.length+' anomalies\n'+failures.join('\n'):'aucun débordement horizontal détecté.');
+} catch(e){results.textContent='Échec : '+e.message} finally{run.disabled=false;try{preview.location.hash='overview'}catch{}}
 };
 </script></body></html>
