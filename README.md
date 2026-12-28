@@ -83,3 +83,22 @@ node --test tests/statistics.test.cjs
 ### Version 0.7.1 — Création d’abonnement
 
 Formulaire visuel avec modèles facultatifs sans prix prérempli, saisie décimale et montants rapides, fréquence tactile, raccourcis de date, sélection de carte et aperçu dynamique du coût mensuel/annuel et des trois prochaines échéances. Le modèle de données et la logique de paiement restent inchangés.
+
+## Version 0.8 — Mes banques (activation nécessaire)
+
+Intégration Powens en lecture seule pour un espace personnel **à propriétaire unique**. Pas de connexion réelle tant que les secrets serveur et l’accès fournisseur ne sont pas configurés. Les soldes bancaires sont distincts du solde suivi localement; lecture de comptes courants, flux EUR comptabilisés sur 90 jours, sélection/import facultatif, protection des doublons et mode automatique explicite limité à la session ouverte. Les virements détectés et doublons possibles sont laissés à vérifier. Les comptes en devises autres que l’euro sont identifiés mais leurs montants ne sont pas intégrés. Le rafraîchissement de BUD n’accélère pas la synchronisation du fournisseur; pas de suivi en arrière-plan quand le site est fermé.
+
+### Configuration réservée au propriétaire
+
+1. Créer un compte dans la [console Powens](https://console.powens.com/), un domaine de test et un client. Autoriser exactement `https://bud-two.vercel.app/api/bank?action=callback` comme URI de retour. Pour tester, utiliser uniquement le connecteur de démonstration. La mise en production nécessite l’accord et les conditions du fournisseur. Vérifier la disponibilité de Revolut et de la caisse régionale Crédit Agricole dans le catalogue du domaine. N’activer que le produit d’information bancaire, pas d’initiation de paiement.
+2. Sur un ordinateur de confiance, obtenir un jeton utilisateur permanent à partir du client : charger les variables `POWENS_DOMAIN`, `POWENS_CLIENT_ID`, `POWENS_CLIENT_SECRET` de manière sûre puis exécuter `node scripts/powens-init.cjs` **une seule fois**. La sortie est le jeton sensible `POWENS_USER_TOKEN`. Ne pas partager le jeton, les clés ou les identifiants bancaires dans GitHub, le chat ou le code. Voir [guide officiel](https://docs.powens.com/documentation/integration-guides/quick-start/add-a-first-user-and-connection).
+3. Dans Vercel, variables sensibles de **Production uniquement** :
+   - `BUD_BANK_MODE` = `sandbox` pour le bac à sable, `production` uniquement après validation fournisseur.
+   - `POWENS_DOMAIN` = sous-domaine Powens (sans protocole).
+   - `POWENS_CLIENT_ID` et `POWENS_USER_TOKEN` = client et utilisateur dédiés.
+   - `POWENS_CONNECTOR_IDS` (facultatif) = identifiants numériques des connecteurs autorisés séparés par des virgules; sinon sélectionner dans le catalogue activé.
+   - `BUD_BANK_ACCESS_KEY` et `BUD_BANK_SESSION_SECRET` = deux secrets indépendants, générés chacun avec `openssl rand -hex 32`. Le premier sert de code personnel BUD; le second signe les sessions. Ne jamais utiliser un mot de passe de banque. Garder les secrets privés et redéployer.
+4. Dans BUD > Mes banques, déverrouiller avec le code BUD puis ouvrir le parcours officiel Powens, sélectionner chaque compte courant, valider personnellement le consentement, revenir dans BUD et vérifier les opérations. Utiliser Gérer / reconnecter pour la gestion et révocation du consentement. Verrouiller après usage. Ne pas configurer un domaine réel avant validation des parcours de test.
+5. Les données consultées non importées restent en mémoire, les données importées restent dans le stockage local BUD. La suppression d'un enregistrement importé n'autorise pas son réimportation automatique. Le mode test ne peut pas importer des opérations dans BUD. Les réponses API ne sont pas mises en cache. Ce module n'est pas une authentification multi-utilisateur ou un service de stockage synchronisé entre appareils. Avant une exploitation de données réelles, vérifier avec le fournisseur le contrat, la protection des données et la couverture, et procéder à une revue de sécurité.
+
+Tests : `node --test tests/*.test.cjs` (données simulées uniquement).
