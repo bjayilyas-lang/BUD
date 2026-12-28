@@ -79,3 +79,7 @@ node --test tests/statistics.test.cjs
 - Zones sûres iOS/Android, visibilité du clavier mobile, préférence de réduction des animations, et cache PWA v7.
 - Aucun changement au stockage ni aux calculs financiers. Installation sur écran d’accueil depuis les paramètres de BUD.
 - Tests : `node --test tests/*.test.cjs`. Pour le parcours navigateur, lancer un serveur local (`python -m http.server 8765`) puis `node tests/mobile-smoke.cjs` avec Playwright/Chromium installés (variable `CHROMIUM_PATH` si nécessaire).
+
+### Version 0.7.1 — Création d’abonnement
+
+Formulaire visuel avec modèles facultatifs sans prix prérempli, saisie décimale et montants rapides, fréquence tactile, raccourcis de date, sélection de carte et aperçu dynamique du coût mensuel/annuel et des trois prochaines échéances. Le modèle de données et la logique de paiement restent inchangés.
