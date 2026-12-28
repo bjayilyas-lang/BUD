@@ -99,3 +99,6 @@ Application personnelle à propriétaire unique. Lecture seule des comptes coura
 5. Tester avec le bac à sable avant tout accès réel. Une revue de sécurité est nécessaire avant une exploitation réelle. Les références de sessions ne sont pas synchronisées entre appareils; les comptes doivent être à nouveau autorisés sur un autre appareil. Les transactions importées restent locales même après révocation. 
 
 Tests : `node --test tests/*.test.cjs` (données simulées uniquement).
+
+## Version 0.8.3 — Production personnelle séparée
+Les paramètres sandbox restent inchangés. Pour la production, configurer uniquement côté serveur les variables `ENABLE_BANKING_PRODUCTION_APP_ID`, `ENABLE_BANKING_PRODUCTION_PRIVATE_KEY`, `BUD_BANK_PRODUCTION_SESSION_SECRET` (64 hex aléatoires), `BUD_BANK_PRODUCTION_ACCESS_KEY` (64 hex aléatoires ou mot de passe unique aléatoire de 32 à 128 caractères ASCII avec majuscules, minuscules, chiffres et symboles). Ne basculer `BUD_BANK_MODE` sur production qu’après configuration et validation des comptes personnels. Le code protège l’API bancaire, pas les transactions déjà importées dans le stockage local. Les notices sont disponibles sur /privacy.html et /terms.html.

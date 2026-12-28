@@ -7,9 +7,10 @@ const digest=value=>crypto.createHash('sha256').update(String(value)).digest('he
 const eq=(a,b)=>{if(typeof a!=='string'||typeof b!=='string')return false;return crypto.timingSafeEqual(Buffer.from(digest(a),'hex'),Buffer.from(digest(b),'hex'))};
 const uuid=s=>typeof s==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(s);
 function configuration(env=process.env){
- const app=String(env.ENABLE_BANKING_APP_ID||''),mode=env.BUD_BANK_MODE,key=env.BUD_BANK_ACCESS_KEY||'',secret=env.BUD_BANK_SESSION_SECRET||'';
- let privateKey;try{privateKey=crypto.createPrivateKey(String(env.ENABLE_BANKING_PRIVATE_KEY||'').replace(/\\n/g,'\n'));if(privateKey.asymmetricKeyType!=='rsa'||privateKey.asymmetricKeyDetails.modulusLength<2048)privateKey=null}catch{}
- const ready=Boolean(['sandbox','production'].includes(mode)&&uuid(app)&&privateKey&&/^[a-f0-9]{64}$/i.test(key)&&/^[a-f0-9]{64}$/i.test(secret)&&!eq(key,secret));
+ const mode=env.BUD_BANK_MODE,prod=mode==='production';
+ const app=String((prod?env.ENABLE_BANKING_PRODUCTION_APP_ID:env.ENABLE_BANKING_APP_ID)||''),key=(prod?env.BUD_BANK_PRODUCTION_ACCESS_KEY:env.BUD_BANK_ACCESS_KEY)||'',secret=(prod?env.BUD_BANK_PRODUCTION_SESSION_SECRET:env.BUD_BANK_SESSION_SECRET)||'';
+ let privateKey;try{privateKey=crypto.createPrivateKey(String((prod?env.ENABLE_BANKING_PRODUCTION_PRIVATE_KEY:env.ENABLE_BANKING_PRIVATE_KEY)||'').replace(/\\n/g,'\n'));if(privateKey.asymmetricKeyType!=='rsa'||privateKey.asymmetricKeyDetails.modulusLength<2048)privateKey=null}catch{}
+ const ready=Boolean(['sandbox','production'].includes(mode)&&uuid(app)&&privateKey&&(/^[a-f0-9]{64}$/i.test(key)||(prod&&/^[!-~]{32,128}$/.test(key)&&/[A-Z]/.test(key)&&/[a-z]/.test(key)&&/[0-9]/.test(key)&&/[^A-Za-z0-9]/.test(key)&&new Set(key).size>=16))&&/^[a-f0-9]{64}$/i.test(secret)&&!eq(key,secret));
  return {ready,app,mode,key,secret,privateKey};
 }
 function signed(secret,kind,ttl,now=Date.now()){
@@ -122,7 +123,7 @@ async function handler(req,res){
   if(req.headers.origin!==ORIGIN||!String(req.headers['content-type']||'').startsWith('application/json'))return send(res,403,{error:'Origine non autorisée.'});
   if(action==='unlock'){
    let body=req.body;try{if(typeof body==='string')body=JSON.parse(body)}catch{return send(res,400,{error:'Requête invalide.'})}
-   if(!body||typeof body.key!=='string'||body.key.length!==64||!eq(body.key,c.key))return send(res,401,{error:'Code d’accès incorrect.'});
+   if(!body||typeof body.key!=='string'||body.key.length!==c.key.length||!eq(body.key,c.key))return send(res,401,{error:'Code d’accès incorrect.'});
    res.setHeader('Set-Cookie',cookie(SESSION,signed(c.secret,'session',TTL),TTL));return send(res,200,{authenticated:true,mode:c.mode});
   }
   if(action==='lock'){res.setHeader('Set-Cookie',[cookie(SESSION,'',0),cookie(FLOW,'',0)]);return send(res,200,{authenticated:false})}
