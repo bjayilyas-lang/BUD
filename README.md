@@ -54,3 +54,10 @@ node --test tests/statistics.test.cjs
 - Curseur précis, saisie au centime, raccourcis et aperçu du solde après versement/retrait. Les allocations sont virtuelles, enregistrées localement par mois.
 - Cartes modifiables : alias, banque, réseau, type, couleur et quatre derniers chiffres facultatifs uniquement. Les transactions existantes sont éditables et associables à une carte. Aucun numéro complet, cryptogramme, connexion bancaire ou paiement.
 - Les objectifs atteints sont calculés par pochette (les allocations sans objectif ne gonflent pas l’avancement des autres).
+
+## Version 0.5 — Quick Edition
+
+- Saisie express à l’accueil et aux transactions : montant, clavier optionnel, raccourcis, catégories, cartes, libellé et date.
+- Favoris locaux réutilisables et supprimables; ils préremplissent une transaction sans l’enregistrer automatiquement.
+- Sélecteur de mois par année et grille de mois, menus personnalisés pilotables au clavier.
+- Montants positifs en vert, négatifs et dépenses en rouge, animation douce sur ajout et respect de la préférence de réduction des animations.

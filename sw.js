@@ -1,7 +1,7 @@
 'use strict';
 // Only static, public application files; no financial or account data is cached.
-const CACHE = 'bud-shell-v4';
-const SHELL = ['/','/index.html','/style.css','/statistics.css','/premium.css','/statistics.js','/app.js','/favicon.svg','/manifest.webmanifest','/icons/icon-180.png','/icons/icon-192.png','/icons/icon-512.png'];
+const CACHE = 'bud-shell-v5';
+const SHELL = ['/','/index.html','/style.css','/statistics.css','/premium.css','/quick.css','/quick.js','/statistics.js','/app.js','/favicon.svg','/manifest.webmanifest','/icons/icon-180.png','/icons/icon-192.png','/icons/icon-512.png'];
 const PATHS = new Set(SHELL);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
